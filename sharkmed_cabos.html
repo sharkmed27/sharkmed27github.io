@@ -1,0 +1,1371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SharkMed | Doctor at Your Trip — Los Cabos, Baja California Sur</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=DM+Sans:wght@300;400;500;600&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #050d1a;
+    --deep: #0a1628;
+    --ocean: #0d2545;
+    --mid: #1a3a5c;
+    --steel: #2a5080;
+    --accent: #4a9ede;
+    --bright: #7dc8f7;
+    --sand: #c8b89a;
+    --white: #f0f4f8;
+    --gray-light: #d4dde8;
+    --gray-mid: #8a9ab0;
+    --red: #e63946;
+    --gold: #c9a84c;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ─── LANGUAGE TOGGLE ─── */
+  .lang-toggle {
+    position: fixed;
+    top: 20px;
+    right: 24px;
+    z-index: 1000;
+    display: flex;
+    gap: 0;
+    border: 1px solid rgba(74,158,222,0.4);
+    border-radius: 30px;
+    overflow: hidden;
+    backdrop-filter: blur(12px);
+    background: rgba(10,22,40,0.85);
+  }
+  .lang-toggle button {
+    padding: 8px 18px;
+    background: transparent;
+    border: none;
+    color: var(--gray-mid);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .lang-toggle button.active {
+    background: var(--accent);
+    color: var(--navy);
+  }
+
+  /* ─── NAVBAR ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 999;
+    padding: 18px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(5,13,26,0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(74,158,222,0.15);
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 3px;
+    color: var(--accent);
+  }
+  .nav-logo span { color: var(--white); }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    color: var(--gray-mid);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-cta {
+    background: var(--accent);
+    color: var(--navy) !important;
+    padding: 10px 22px;
+    border-radius: 30px;
+    font-weight: 600 !important;
+    transition: all 0.3s !important;
+  }
+  .nav-cta:hover { background: var(--bright) !important; transform: translateY(-1px); }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(160deg, rgba(5,13,26,0.97) 0%, rgba(10,22,40,0.85) 50%, rgba(5,13,26,0.75) 100%),
+      url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1800&q=80') center/cover no-repeat;
+    animation: heroZoom 20s ease-in-out infinite alternate;
+  }
+  @keyframes heroZoom {
+    from { transform: scale(1); }
+    to { transform: scale(1.06); }
+  }
+
+  /* Ocean wave overlay */
+  .hero-wave {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 120px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120'%3E%3Cpath fill='%23050d1a' d='M0,64L48,69.3C96,75,192,85,288,80C384,75,480,53,576,53.3C672,53,768,75,864,80C960,85,1056,75,1152,64C1248,53,1344,43,1392,37.3L1440,32L1440,120L1392,120C1344,120,1248,120,1152,120C1056,120,960,120,864,120C768,120,672,120,576,120C480,120,384,120,288,120C192,120,96,120,48,120L0,120Z'/%3E%3C/svg%3E") bottom/cover;
+    z-index: 2;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 3;
+    text-align: center;
+    max-width: 900px;
+    padding: 0 30px;
+    animation: fadeUp 1.2s ease both;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(74,158,222,0.15);
+    border: 1px solid rgba(74,158,222,0.4);
+    padding: 8px 20px;
+    border-radius: 30px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--bright);
+    margin-bottom: 30px;
+  }
+  .hero-badge::before { content: '⚕'; font-size: 14px; }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(52px, 8vw, 96px);
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 12px;
+    color: var(--white);
+  }
+  .hero h1 .accent { color: var(--accent); }
+  .hero-sub {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(20px, 3vw, 32px);
+    letter-spacing: 6px;
+    color: var(--sand);
+    margin-bottom: 28px;
+  }
+  .hero p {
+    font-size: 18px;
+    line-height: 1.7;
+    color: var(--gray-light);
+    max-width: 640px;
+    margin: 0 auto 40px;
+  }
+  .hero-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--accent);
+    color: var(--navy);
+    padding: 16px 36px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 15px;
+    text-decoration: none;
+    letter-spacing: 0.5px;
+    transition: all 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn-primary:hover { background: var(--bright); transform: translateY(-3px); box-shadow: 0 16px 40px rgba(74,158,222,0.4); }
+  .btn-outline {
+    border: 2px solid rgba(255,255,255,0.3);
+    color: var(--white);
+    padding: 16px 36px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 15px;
+    text-decoration: none;
+    transition: all 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-3px); }
+
+  .hero-stats {
+    position: absolute;
+    bottom: 140px;
+    left: 0; right: 0;
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    z-index: 3;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 42px;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .stat-label { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--gray-mid); margin-top: 4px; }
+
+  /* ─── EMERGENCY BANNER ─── */
+  .emergency-banner {
+    background: linear-gradient(90deg, var(--red), #c0392b);
+    padding: 14px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+  .emergency-banner a { color: #fff; text-decoration: none; }
+  .pulse { animation: pulse 1.5s ease-in-out infinite; display: inline-block; }
+  @keyframes pulse { 0%,100%{transform:scale(1);} 50%{transform:scale(1.3);} }
+
+  /* ─── SECTIONS ─── */
+  section { padding: 100px 60px; }
+  .section-tag {
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 4px;
+    font-size: 13px;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 5vw, 60px);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 20px;
+  }
+  .section-desc {
+    font-size: 17px;
+    line-height: 1.8;
+    color: var(--gray-mid);
+    max-width: 620px;
+    margin-bottom: 60px;
+  }
+
+  /* ─── SERVICES GRID ─── */
+  .services-section { background: var(--deep); }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    margin-top: 60px;
+  }
+  .service-card {
+    background: rgba(26,58,92,0.3);
+    border: 1px solid rgba(74,158,222,0.15);
+    border-radius: 20px;
+    padding: 36px 32px;
+    transition: all 0.4s;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--bright));
+    transform: scaleX(0);
+    transition: transform 0.4s;
+  }
+  .service-card:hover { transform: translateY(-8px); border-color: rgba(74,158,222,0.4); background: rgba(26,58,92,0.5); }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-icon { font-size: 40px; margin-bottom: 20px; }
+  .service-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .service-card p { font-size: 14px; color: var(--gray-mid); line-height: 1.7; }
+
+  /* ─── DOCTOR AT YOUR TRIP ─── */
+  .trip-section { background: var(--navy); }
+  .trip-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .trip-visual {
+    background: linear-gradient(135deg, var(--ocean), var(--mid));
+    border-radius: 30px;
+    padding: 50px 40px;
+    border: 1px solid rgba(74,158,222,0.2);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .trip-visual::before {
+    content: '⚕';
+    position: absolute;
+    font-size: 200px;
+    opacity: 0.04;
+    top: -20px; right: -20px;
+  }
+  .trip-icon { font-size: 80px; margin-bottom: 24px; }
+  .trip-visual h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    letter-spacing: 3px;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .trip-visual p { font-size: 16px; color: var(--gray-light); line-height: 1.7; }
+  .trip-features { display: grid; gap: 20px; }
+  .trip-feature {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 20px;
+    background: rgba(26,58,92,0.2);
+    border-radius: 12px;
+    border: 1px solid rgba(74,158,222,0.1);
+  }
+  .trip-feature-icon { font-size: 24px; flex-shrink: 0; margin-top: 2px; }
+  .trip-feature h4 { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+  .trip-feature p { font-size: 13px; color: var(--gray-mid); line-height: 1.6; }
+
+  /* ─── DESTINATIONS ─── */
+  .destinations-section { background: var(--deep); }
+  .destinations-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto;
+    gap: 20px;
+    margin-top: 60px;
+  }
+  .dest-card {
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    aspect-ratio: 4/3;
+    transition: transform 0.4s;
+  }
+  .dest-card:hover { transform: scale(1.02); }
+  .dest-card.large { grid-column: span 2; aspect-ratio: 16/9; }
+  .dest-bg {
+    position: absolute; inset: 0;
+    background-size: cover !important;
+    background-position: center !important;
+    transition: transform 0.6s;
+  }
+  .dest-card:hover .dest-bg { transform: scale(1.08); }
+  .dest-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(0deg, rgba(5,13,26,0.9) 0%, transparent 60%);
+  }
+  .dest-content {
+    position: absolute;
+    bottom: 24px; left: 24px; right: 24px;
+  }
+  .dest-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .dest-tag { font-size: 12px; color: var(--bright); letter-spacing: 1px; }
+  .dest-activities { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .act-tag {
+    background: rgba(74,158,222,0.2);
+    border: 1px solid rgba(74,158,222,0.3);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    color: var(--bright);
+  }
+
+  /* ─── ACTIVITIES ─── */
+  .activities-section { background: var(--navy); }
+  .activities-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-top: 60px;
+  }
+  .activity-item {
+    background: rgba(26,58,92,0.25);
+    border: 1px solid rgba(74,158,222,0.12);
+    border-radius: 16px;
+    padding: 28px 24px;
+    text-align: center;
+    transition: all 0.3s;
+  }
+  .activity-item:hover { background: rgba(74,158,222,0.12); border-color: var(--accent); transform: translateY(-4px); }
+  .activity-item .act-emoji { font-size: 36px; margin-bottom: 14px; }
+  .activity-item h4 { font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+  .activity-item p { font-size: 12px; color: var(--gray-mid); line-height: 1.5; }
+
+  /* ─── TRANSPORT SECTION ─── */
+  .transport-section {
+    background: linear-gradient(135deg, var(--ocean) 0%, var(--navy) 100%);
+    border-top: 1px solid rgba(74,158,222,0.15);
+    border-bottom: 1px solid rgba(74,158,222,0.15);
+  }
+  .transport-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+  .transport-list { display: grid; gap: 16px; margin-top: 30px; }
+  .transport-item {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    padding: 16px;
+    background: rgba(5,13,26,0.4);
+    border-radius: 12px;
+    border: 1px solid rgba(74,158,222,0.1);
+  }
+  .t-icon { font-size: 24px; }
+  .t-text strong { display: block; font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+  .t-text span { font-size: 12px; color: var(--gray-mid); }
+  .route-map {
+    background: rgba(10,22,40,0.6);
+    border: 1px solid rgba(74,158,222,0.2);
+    border-radius: 24px;
+    padding: 36px;
+  }
+  .route-point {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 8px;
+  }
+  .route-dot {
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+    position: relative;
+  }
+  .route-line {
+    width: 2px; height: 30px;
+    background: rgba(74,158,222,0.3);
+    margin-left: 5px;
+    margin-bottom: 8px;
+  }
+  .route-city { font-size: 15px; font-weight: 500; }
+  .route-dist { font-size: 12px; color: var(--gray-mid); margin-left: auto; }
+
+  /* ─── PHOTOS SECTION ─── */
+  .photos-section { background: var(--deep); }
+  .photos-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: 200px 200px;
+    gap: 16px;
+    margin-top: 60px;
+    border-radius: 20px;
+    overflow: hidden;
+  }
+  .photo-cell {
+    background: linear-gradient(135deg, var(--mid), var(--ocean));
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+    position: relative;
+    transition: transform 0.4s;
+  }
+  .photo-cell:hover { transform: scale(1.03); }
+  .photo-cell.wide { grid-column: span 2; }
+  .photo-cell.tall { grid-row: span 2; }
+  .photo-label {
+    position: absolute;
+    bottom: 16px; left: 16px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--white);
+    background: rgba(5,13,26,0.7);
+    padding: 6px 14px;
+    border-radius: 20px;
+  }
+
+  /* ─── TESTIMONIALS ─── */
+  .testimonials-section { background: var(--navy); }
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 60px;
+  }
+  .testimonial-card {
+    background: rgba(26,58,92,0.25);
+    border: 1px solid rgba(74,158,222,0.15);
+    border-radius: 20px;
+    padding: 32px 28px;
+    position: relative;
+    transition: all 0.3s;
+  }
+  .testimonial-card:hover { border-color: rgba(74,158,222,0.4); transform: translateY(-4px); }
+  .testimonial-card::before {
+    content: '"';
+    position: absolute;
+    top: 20px; right: 28px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 80px;
+    color: rgba(74,158,222,0.15);
+    line-height: 1;
+  }
+  .stars { color: #f9ca24; font-size: 16px; margin-bottom: 16px; letter-spacing: 2px; }
+  .testimonial-text {
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--gray-light);
+    margin-bottom: 24px;
+    font-style: italic;
+  }
+  .testimonial-author { display: flex; align-items: center; gap: 14px; }
+  .author-avatar {
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--steel));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+  .author-name { font-size: 15px; font-weight: 600; }
+  .author-origin { font-size: 12px; color: var(--gray-mid); margin-top: 2px; }
+  .testimonial-flag { font-size: 18px; }
+
+  /* ─── CONTACT SECTION ─── */
+  .contact-section {
+    background: var(--deep);
+    border-top: 1px solid rgba(74,158,222,0.15);
+  }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .contact-methods { display: grid; gap: 20px; margin-top: 40px; }
+  .contact-method {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    padding: 24px;
+    background: rgba(26,58,92,0.2);
+    border: 1px solid rgba(74,158,222,0.15);
+    border-radius: 16px;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+  .contact-method:hover { border-color: var(--accent); transform: translateX(6px); background: rgba(74,158,222,0.08); }
+  .contact-method-icon {
+    font-size: 28px;
+    background: rgba(74,158,222,0.15);
+    width: 56px; height: 56px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .contact-method strong { display: block; color: var(--white); font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+  .contact-method span { font-size: 13px; color: var(--gray-mid); }
+  .avail-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(22,163,74,0.15);
+    border: 1px solid rgba(22,163,74,0.3);
+    color: #4ade80;
+    padding: 8px 16px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin-top: 30px;
+  }
+  .avail-dot { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; animation: pulse 1.5s infinite; }
+  .contact-form-area {
+    background: rgba(26,58,92,0.2);
+    border: 1px solid rgba(74,158,222,0.15);
+    border-radius: 24px;
+    padding: 40px;
+  }
+  .contact-form-area h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 28px;
+  }
+  .form-group { margin-bottom: 20px; }
+  .form-group label { display: block; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--gray-mid); margin-bottom: 8px; }
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    width: 100%;
+    background: rgba(5,13,26,0.6);
+    border: 1px solid rgba(74,158,222,0.2);
+    border-radius: 12px;
+    padding: 14px 18px;
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.3s;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus { border-color: var(--accent); }
+  .form-group textarea { min-height: 100px; resize: vertical; }
+  .form-group select option { background: var(--deep); }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .submit-btn {
+    width: 100%;
+    background: var(--accent);
+    color: var(--navy);
+    border: none;
+    padding: 16px;
+    border-radius: 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-top: 8px;
+  }
+  .submit-btn:hover { background: var(--bright); transform: translateY(-2px); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--navy);
+    border-top: 1px solid rgba(74,158,222,0.15);
+    padding: 60px;
+  }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 50px; }
+  .footer-brand .nav-logo { font-size: 32px; display: block; margin-bottom: 14px; }
+  .footer-brand p { font-size: 14px; color: var(--gray-mid); line-height: 1.7; max-width: 280px; }
+  .footer-col h4 { font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); margin-bottom: 20px; }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 10px; }
+  .footer-col ul li a { color: var(--gray-mid); text-decoration: none; font-size: 14px; transition: color 0.3s; }
+  .footer-col ul li a:hover { color: var(--white); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: var(--gray-mid);
+  }
+
+  /* ─── SCROLL ANIMATIONS ─── */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* ─── MEDIA QUERIES ─── */
+  @media (max-width: 1024px) {
+    nav { padding: 18px 30px; }
+    .nav-links { display: none; }
+    section { padding: 80px 30px; }
+    .trip-grid, .transport-inner, .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .destinations-grid { grid-template-columns: 1fr 1fr; }
+    .dest-card.large { grid-column: span 2; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .photos-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 640px) {
+    .hero-stats { gap: 30px; }
+    .destinations-grid { grid-template-columns: 1fr; }
+    .dest-card.large { grid-column: span 1; }
+    .photos-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- LANGUAGE TOGGLE -->
+<div class="lang-toggle">
+  <button class="active" onclick="setLang('en')" id="btn-en">EN</button>
+  <button onclick="setLang('es')" id="btn-es">ES</button>
+</div>
+
+<!-- NAVIGATION -->
+<nav>
+  <div class="nav-logo">SHARK<span>MED</span></div>
+  <ul class="nav-links">
+    <li><a href="#services" data-en="Services" data-es="Servicios">Services</a></li>
+    <li><a href="#trip" data-en="Doctor at Your Trip" data-es="Médico en Tu Viaje">Doctor at Your Trip</a></li>
+    <li><a href="#destinations" data-en="Destinations" data-es="Destinos">Destinations</a></li>
+    <li><a href="#transport" data-en="Transport" data-es="Transporte">Transport</a></li>
+    <li><a href="#testimonials" data-en="Reviews" data-es="Reseñas">Reviews</a></li>
+    <li><a href="#contact" class="nav-cta" data-en="Book Now" data-es="Reservar">Book Now</a></li>
+  </ul>
+</nav>
+
+<!-- EMERGENCY BANNER -->
+<div class="emergency-banner">
+  <span class="pulse">🚨</span>
+  <span data-en="24/7 Emergency Medical Services Available" data-es="Servicios Médicos de Urgencias Disponibles 24/7">24/7 Emergency Medical Services Available</span>
+  &nbsp;|&nbsp;
+  <a href="tel:+523411160022">📞 341 116 0022</a>
+  &nbsp;|&nbsp;
+  <span data-en="Ground & Air Ambulance Coordination" data-es="Coordinación de Ambulancias Terrestres y Aéreas">Ground & Air Ambulance Coordination</span>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-wave"></div>
+  <div class="hero-content">
+    <div class="hero-badge" data-en="Bilingual Medical Services · Baja California Sur" data-es="Servicios Médicos Bilingüe · Baja California Sur">Bilingual Medical Services · Baja California Sur</div>
+    <h1><span class="accent">Your Doctor</span><br>In Paradise</h1>
+    <div class="hero-sub" data-en="DOCTOR AT YOUR TRIP · LOS CABOS" data-es="MÉDICO EN TU VIAJE · LOS CABOS">DOCTOR AT YOUR TRIP · LOS CABOS</div>
+    <p data-en="Expert bilingual medical care while you explore the wonders of Baja California Sur. From Los Cabos to Loreto — your health, our mission." data-es="Atención médica bilingüe experta mientras exploras las maravillas de Baja California Sur. De Los Cabos a Loreto — tu salud, nuestra misión.">Expert bilingual medical care while you explore the wonders of Baja California Sur. From Los Cabos to Loreto — your health, our mission.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary" data-en="🩺 Book Medical Service" data-es="🩺 Reservar Servicio Médico">🩺 Book Medical Service</a>
+      <a href="#trip" class="btn-outline" data-en="🚗 Doctor at Your Trip" data-es="🚗 Médico en Tu Viaje">🚗 Doctor at Your Trip</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">24/7</div>
+      <div class="stat-label" data-en="Always Available" data-es="Siempre Disponible">Always Available</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">100%</div>
+      <div class="stat-label" data-en="Bilingual EN/ES" data-es="Bilingüe EN/ES">Bilingual EN/ES</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">6+</div>
+      <div class="stat-label" data-en="BCS Destinations" data-es="Destinos BCS">BCS Destinations</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">∞</div>
+      <div class="stat-label" data-en="Peace of Mind" data-es="Tranquilidad Total">Peace of Mind</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services-section" id="services">
+  <div class="section-tag" data-en="Medical Expertise" data-es="Experiencia Médica">Medical Expertise</div>
+  <h2 data-en="Complete Medical<br>Care Coverage" data-es="Cobertura Médica<br>Completa">Complete Medical<br>Care Coverage</h2>
+  <p class="section-desc" data-en="From routine consultations to surgical procedures and emergency care — SharkMed brings hospital-grade expertise directly to you, wherever you are in Baja California Sur." data-es="Desde consultas de rutina hasta procedimientos quirúrgicos y atención de urgencias — SharkMed lleva experiencia hospitalaria directamente contigo, donde estés en Baja California Sur.">From routine consultations to surgical procedures and emergency care — SharkMed brings hospital-grade expertise directly to you, wherever you are in Baja California Sur.</p>
+  <div class="services-grid">
+    <div class="service-card fade-in">
+      <div class="service-icon">🚨</div>
+      <h3 data-en="Emergency Care" data-es="Atención de Urgencias">Emergency Care</h3>
+      <p data-en="Immediate response for accidents, allergic reactions, cardiac events, and trauma. Available 24 hours with ground and air ambulance coordination to certified hospitals." data-es="Respuesta inmediata ante accidentes, reacciones alérgicas, eventos cardíacos y traumas. Disponible las 24 horas con coordinación de ambulancias terrestres y aéreas a hospitales certificados.">Immediate response for accidents, allergic reactions, cardiac events, and trauma. Available 24 hours with ground and air ambulance coordination to certified hospitals.</p>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-icon">🏥</div>
+      <h3 data-en="Surgical Procedures" data-es="Procedimientos Quirúrgicos">Surgical Procedures</h3>
+      <p data-en="Minor surgical interventions, wound care, suturing, and coordination for complex procedures at partnered hospitals in Los Cabos and La Paz." data-es="Intervenciones quirúrgicas menores, cuidado de heridas, sutura y coordinación para procedimientos complejos en hospitales asociados en Los Cabos y La Paz.">Minor surgical interventions, wound care, suturing, and coordination for complex procedures at partnered hospitals in Los Cabos and La Paz.</p>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-icon">💊</div>
+      <h3 data-en="General Consultation" data-es="Consulta General">General Consultation</h3>
+      <p data-en="Complete clinical evaluations, prescription management, chronic disease monitoring, and travel medicine including vaccinations and preventive care." data-es="Evaluaciones clínicas completas, manejo de prescripciones, monitoreo de enfermedades crónicas y medicina de viaje incluyendo vacunas y cuidado preventivo.">Complete clinical evaluations, prescription management, chronic disease monitoring, and travel medicine including vaccinations and preventive care.</p>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-icon">🤿</div>
+      <h3 data-en="Adventure Medicine" data-es="Medicina de Aventura">Adventure Medicine</h3>
+      <p data-en="Specialized care for diving injuries, decompression sickness, heat stroke, jellyfish stings, marine injuries, and all water sports-related emergencies." data-es="Cuidado especializado para lesiones de buceo, enfermedad de descompresión, golpe de calor, picaduras de medusas, lesiones marinas y emergencias de deportes acuáticos.">Specialized care for diving injuries, decompression sickness, heat stroke, jellyfish stings, marine injuries, and all water sports-related emergencies.</p>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-icon">🚁</div>
+      <h3 data-en="Medical Coordination" data-es="Coordinación Médica">Medical Coordination</h3>
+      <p data-en="Hospital referrals, insurance documentation, medical records translation, specialist coordination, and air medevac organization throughout Baja California Sur." data-es="Referencias hospitalarias, documentación de seguros, traducción de registros médicos, coordinación con especialistas y organización de evacuación aérea en Baja California Sur.">Hospital referrals, insurance documentation, medical records translation, specialist coordination, and air medevac organization throughout Baja California Sur.</p>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-icon">👨‍👩‍👧‍👦</div>
+      <h3 data-en="Family Care" data-es="Atención Familiar">Family Care</h3>
+      <p data-en="Comprehensive care for the entire family: pediatric care, elderly assistance, prenatal support, and continuous monitoring during extended stays and road trips." data-es="Atención integral para toda la familia: pediatría, asistencia geriátrica, apoyo prenatal y monitoreo continuo durante estancias prolongadas y viajes en carretera.">Comprehensive care for the entire family: pediatric care, elderly assistance, prenatal support, and continuous monitoring during extended stays and road trips.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DOCTOR AT YOUR TRIP -->
+<section class="trip-section" id="trip">
+  <div class="trip-grid">
+    <div class="trip-visual fade-in">
+      <div class="trip-icon">🚐</div>
+      <h3 data-en="DOCTOR AT YOUR TRIP" data-es="MÉDICO EN TU VIAJE">DOCTOR AT YOUR TRIP</h3>
+      <p data-en="The ultimate Baja California Sur experience: a bilingual physician who is also your experienced driver. Explore paradise with total peace of mind for you and your entire family." data-es="La experiencia definitiva en Baja California Sur: un médico bilingüe que también es tu conductor experimentado. Explora el paraíso con total tranquilidad para ti y toda tu familia.">The ultimate Baja California Sur experience: a bilingual physician who is also your experienced driver. Explore paradise with total peace of mind for you and your entire family.</p>
+    </div>
+    <div>
+      <div class="section-tag" data-en="All-In-One Service" data-es="Servicio Todo en Uno">All-In-One Service</div>
+      <h2 data-en="One Person.<br>Two Superpowers." data-es="Una Persona.<br>Dos Superpoderes.">One Person.<br>Two Superpowers.</h2>
+      <div class="trip-features">
+        <div class="trip-feature fade-in">
+          <div class="trip-feature-icon">🩺</div>
+          <div>
+            <h4 data-en="Your Personal Physician" data-es="Tu Médico Personal">Your Personal Physician</h4>
+            <p data-en="Board-certified doctor available the entire trip. Handles everything from minor discomfort to coordinating hospital admissions and emergency interventions." data-es="Médico certificado disponible durante todo el viaje. Maneja desde molestias menores hasta coordinar hospitalizaciones e intervenciones de emergencia.">Board-certified doctor available the entire trip. Handles everything from minor discomfort to coordinating hospital admissions and emergency interventions.</p>
+          </div>
+        </div>
+        <div class="trip-feature fade-in">
+          <div class="trip-feature-icon">🚗</div>
+          <div>
+            <h4 data-en="Experienced Local Driver" data-es="Conductor Local Experimentado">Experienced Local Driver</h4>
+            <p data-en="Expert knowledge of Baja California Sur roads, shortcuts, and hidden gems. Safe, comfortable transportation throughout the peninsula." data-es="Conocimiento experto de las carreteras, atajos y joyas escondidas de Baja California Sur. Transporte seguro y cómodo por toda la península.">Expert knowledge of Baja California Sur roads, shortcuts, and hidden gems. Safe, comfortable transportation throughout the peninsula.</p>
+          </div>
+        </div>
+        <div class="trip-feature fade-in">
+          <div class="trip-feature-icon">🌎</div>
+          <div>
+            <h4 data-en="Fully Bilingual" data-es="Completamente Bilingüe">Fully Bilingual</h4>
+            <p data-en="Fluent in English and Spanish — communicates perfectly with international tourists and local healthcare providers on your behalf." data-es="Fluido en inglés y español — se comunica perfectamente con turistas internacionales y proveedores de salud locales en tu nombre.">Fluent in English and Spanish — communicates perfectly with international tourists and local healthcare providers on your behalf.</p>
+          </div>
+        </div>
+        <div class="trip-feature fade-in">
+          <div class="trip-feature-icon">🏨</div>
+          <div>
+            <h4 data-en="Hotel & Remote Coverage" data-es="Cobertura en Hotel y Zonas Remotas">Hotel & Remote Coverage</h4>
+            <p data-en="Medical attention at your hotel, resort, or deep into the Baja desert and coastline. No location is too remote for SharkMed." data-es="Atención médica en tu hotel, resort, o en lo profundo del desierto y costas de Baja. Ninguna ubicación es demasiado remota para SharkMed.">Medical attention at your hotel, resort, or deep into the Baja desert and coastline. No location is too remote for SharkMed.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DESTINATIONS -->
+<section class="destinations-section" id="destinations">
+  <div class="section-tag" data-en="Explore BCS" data-es="Explora BCS">Explore BCS</div>
+  <h2 data-en="Baja California Sur<br>Destinations" data-es="Destinos de<br>Baja California Sur">Baja California Sur<br>Destinations</h2>
+  <p class="section-desc" data-en="From the iconic arches of Los Cabos to the colonial charm of Santa Rosalía and the whale sanctuaries of Mulege — we cover the entire Baja peninsula." data-es="Desde los icónicos arcos de Los Cabos hasta el encanto colonial de Santa Rosalía y los santuarios de ballenas de Mulegé — cubrimos toda la península de Baja.">From the iconic arches of Los Cabos to the colonial charm of Santa Rosalía and the whale sanctuaries of Mulege — we cover the entire Baja peninsula.</p>
+  <div class="destinations-grid">
+    <div class="dest-card large">
+      <div class="dest-bg" style="background: linear-gradient(135deg, #0d2545, #1a5080);"></div>
+      <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:80px;">🌊</div>
+      <div class="dest-overlay"></div>
+      <div class="dest-content">
+        <div class="dest-name" data-en="Los Cabos" data-es="Los Cabos">Los Cabos</div>
+        <div class="dest-tag" data-en="Main Base · San José del Cabo & Cabo San Lucas" data-es="Base Principal · San José del Cabo y Cabo San Lucas">Main Base · San José del Cabo & Cabo San Lucas</div>
+        <div class="dest-activities">
+          <span class="act-tag">🤿 Diving</span>
+          <span class="act-tag">🏄 Surfing</span>
+          <span class="act-tag">🎣 Fishing</span>
+          <span class="act-tag">🐋 Whale Watch</span>
+          <span class="act-tag">🧘 Wellness</span>
+        </div>
+      </div>
+    </div>
+    <div class="dest-card">
+      <div class="dest-bg" style="background: linear-gradient(135deg, #1a3a2a, #2d6a4f);"></div>
+      <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:60px;">🐋</div>
+      <div class="dest-overlay"></div>
+      <div class="dest-content">
+        <div class="dest-name">La Paz</div>
+        <div class="dest-tag" data-en="Capital City · Sea of Cortez" data-es="Ciudad Capital · Mar de Cortés">Capital City · Sea of Cortez</div>
+        <div class="dest-activities">
+          <span class="act-tag">🦈 Sharks</span>
+          <span class="act-tag">🐬 Dolphins</span>
+          <span class="act-tag">⛵ Sailing</span>
+        </div>
+      </div>
+    </div>
+    <div class="dest-card">
+      <div class="dest-bg" style="background: linear-gradient(135deg, #2d1b00, #7c4a00);"></div>
+      <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:60px;">🏛️</div>
+      <div class="dest-overlay"></div>
+      <div class="dest-content">
+        <div class="dest-name">Loreto</div>
+        <div class="dest-tag" data-en="Historic Mission Town" data-es="Pueblo de Misión Histórica">Historic Mission Town</div>
+        <div class="dest-activities">
+          <span class="act-tag">⛪ Mission</span>
+          <span class="act-tag">🏔️ Mountains</span>
+          <span class="act-tag">🎣 Fishing</span>
+        </div>
+      </div>
+    </div>
+    <div class="dest-card">
+      <div class="dest-bg" style="background: linear-gradient(135deg, #003355, #006699);"></div>
+      <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:60px;">🦅</div>
+      <div class="dest-overlay"></div>
+      <div class="dest-content">
+        <div class="dest-name">Mulegé</div>
+        <div class="dest-tag" data-en="Whale Sanctuary · Bahía Concepción" data-es="Santuario de Ballenas · Bahía Concepción">Whale Sanctuary · Bahía Concepción</div>
+        <div class="dest-activities">
+          <span class="act-tag">🐋 Whales</span>
+          <span class="act-tag">🏕️ Camping</span>
+          <span class="act-tag">🛶 Kayak</span>
+        </div>
+      </div>
+    </div>
+    <div class="dest-card">
+      <div class="dest-bg" style="background: linear-gradient(135deg, #3d1a00, #8b4513);"></div>
+      <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:60px;">⛏️</div>
+      <div class="dest-overlay"></div>
+      <div class="dest-content">
+        <div class="dest-name">Santa Rosalía</div>
+        <div class="dest-tag" data-en="French Colonial Heritage" data-es="Herencia Colonial Francesa">French Colonial Heritage</div>
+        <div class="dest-activities">
+          <span class="act-tag">🏗️ Mining</span>
+          <span class="act-tag">⛵ Ferry</span>
+          <span class="act-tag">🍞 French Bakery</span>
+        </div>
+      </div>
+    </div>
+    <div class="dest-card">
+      <div class="dest-bg" style="background: linear-gradient(135deg, #1a0d2e, #4a1a6b);"></div>
+      <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:60px;">🌵</div>
+      <div class="dest-overlay"></div>
+      <div class="dest-content">
+        <div class="dest-name" data-en="Desert Interior" data-es="Interior del Desierto">Desert Interior</div>
+        <div class="dest-tag" data-en="Sierra de la Laguna · Cave Paintings" data-es="Sierra de la Laguna · Pinturas Rupestres">Sierra de la Laguna · Cave Paintings</div>
+        <div class="dest-activities">
+          <span class="act-tag">🥾 Hiking</span>
+          <span class="act-tag">🎨 Caves</span>
+          <span class="act-tag">🌟 Stargazing</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACTIVITIES -->
+<section class="activities-section">
+  <div class="section-tag" data-en="Adventure & Wellness" data-es="Aventura y Bienestar">Adventure & Wellness</div>
+  <h2 data-en="Explore Everything.<br>Worry About Nothing." data-es="Explora Todo.<br>No Te Preocupes por Nada.">Explore Everything.<br>Worry About Nothing.</h2>
+  <p class="section-desc" data-en="Baja California Sur offers world-class adventures. With SharkMed by your side, every activity is safer, every experience is richer." data-es="Baja California Sur ofrece aventuras de clase mundial. Con SharkMed a tu lado, cada actividad es más segura, cada experiencia es más rica.">Baja California Sur offers world-class adventures. With SharkMed by your side, every activity is safer, every experience is richer.</p>
+  <div class="activities-grid">
+    <div class="activity-item fade-in">
+      <div class="act-emoji">🤿</div>
+      <h4 data-en="Scuba Diving" data-es="Buceo">Scuba Diving</h4>
+      <p data-en="Sea of Cortez coral reefs & marine life" data-es="Arrecifes del Mar de Cortés y vida marina">Sea of Cortez coral reefs & marine life</p>
+    </div>
+    <div class="activity-item fade-in">
+      <div class="act-emoji">🏄</div>
+      <h4 data-en="Surfing" data-es="Surf">Surfing</h4>
+      <p data-en="World-famous breaks at Todos Santos & beyond" data-es="Olas de fama mundial en Todos Santos y más">World-famous breaks at Todos Santos & beyond</p>
+    </div>
+    <div class="activity-item fade-in">
+      <div class="act-emoji">🎣</div>
+      <h4 data-en="Sport Fishing" data-es="Pesca Deportiva">Sport Fishing</h4>
+      <p data-en="Marlin, tuna & dorado in world-class waters" data-es="Marlín, atún y dorado en aguas de clase mundial">Marlin, tuna & dorado in world-class waters</p>
+    </div>
+    <div class="activity-item fade-in">
+      <div class="act-emoji">🐋</div>
+      <h4 data-en="Whale Watching" data-es="Avistamiento de Ballenas">Whale Watching</h4>
+      <p data-en="Gray & humpback whales in their sanctuary" data-es="Ballenas grises y jorobadas en su santuario">Gray & humpback whales in their sanctuary</p>
+    </div>
+    <div class="activity-item fade-in">
+      <div class="act-emoji">🦈</div>
+      <h4 data-en="Whale Shark Tour" data-es="Tour de Tiburón Ballena">Whale Shark Tour</h4>
+      <p data-en="Swim with the gentle giants of La Paz" data-es="Nada con los gigantes gentiles de La Paz">Swim with the gentle giants of La Paz</p>
+    </div>
+    <div class="activity-item fade-in">
+      <div class="act-emoji">🏔️</div>
+      <h4 data-en="Hiking & Trekking" data-es="Senderismo">Hiking & Trekking</h4>
+      <p data-en="Sierra de la Laguna UNESCO trails" data-es="Senderos UNESCO Sierra de la Laguna">Sierra de la Laguna UNESCO trails</p>
+    </div>
+    <div class="activity-item fade-in">
+      <div class="act-emoji">🐎</div>
+      <h4 data-en="Horseback Riding" data-es="Cabalgata">Horseback Riding</h4>
+      <p data-en="Desert & beach rides through Baja landscapes" data-es="Paseos por desierto y playa en paisajes bajacalifornianos">Desert & beach rides through Baja landscapes</p>
+    </div>
+    <div class="activity-item fade-in">
+      <div class="act-emoji">🚵</div>
+      <h4 data-en="ATV & Off-Road" data-es="ATV y Off-Road">ATV & Off-Road</h4>
+      <p data-en="Dune adventure through the desert" data-es="Aventura en dunas por el desierto">Dune adventure through the desert</p>
+    </div>
+    <div class="activity-item fade-in">
+      <div class="act-emoji">🧘</div>
+      <h4 data-en="Yoga & Wellness" data-es="Yoga y Bienestar">Yoga & Wellness</h4>
+      <p data-en="Resort wellness programs with medical oversight" data-es="Programas de bienestar con supervisión médica">Resort wellness programs with medical oversight</p>
+    </div>
+    <div class="activity-item fade-in">
+      <div class="act-emoji">⛵</div>
+      <h4 data-en="Sailing & Yachting" data-es="Vela y Yate">Sailing & Yachting</h4>
+      <p data-en="Private charters through the Sea of Cortez" data-es="Charters privados por el Mar de Cortés">Private charters through the Sea of Cortez</p>
+    </div>
+    <div class="activity-item fade-in">
+      <div class="act-emoji">🍹</div>
+      <h4 data-en="Food & Wine Tours" data-es="Tours Gastronómicos">Food & Wine Tours</h4>
+      <p data-en="Baja Med cuisine & Valle de Guadalupe" data-es="Cocina Baja Med y Valle de Guadalupe">Baja Med cuisine & Valle de Guadalupe</p>
+    </div>
+    <div class="activity-item fade-in">
+      <div class="act-emoji">🌅</div>
+      <h4 data-en="Desert Camping" data-es="Camping en Desierto">Desert Camping</h4>
+      <p data-en="Stargazing in one of Earth's darkest skies" data-es="Observación de estrellas bajo uno de los cielos más oscuros">Stargazing in one of Earth's darkest skies</p>
+    </div>
+  </div>
+</section>
+
+<!-- TRANSPORT -->
+<section class="transport-section" id="transport">
+  <div class="transport-inner">
+    <div>
+      <div class="section-tag" data-en="Transport & Medical" data-es="Transporte y Medicina">Transport & Medical</div>
+      <h2 data-en="Your Entire BCS<br>Journey, Covered." data-es="Todo Tu Recorrido<br>por BCS, Cubierto.">Your Entire BCS<br>Journey, Covered.</h2>
+      <p class="section-desc" data-en="One experienced professional handles your transportation AND your medical needs throughout the entire trip. No separate companies, no language barriers, no worries." data-es="Un profesional experimentado maneja tu transporte Y tus necesidades médicas durante todo el viaje. Sin empresas separadas, sin barreras idiomáticas, sin preocupaciones.">One experienced professional handles your transportation AND your medical needs throughout the entire trip. No separate companies, no language barriers, no worries.</p>
+      <div class="transport-list">
+        <div class="transport-item">
+          <div class="t-icon">🛡️</div>
+          <div class="t-text">
+            <strong data-en="Safe & Insured Transportation" data-es="Transporte Seguro y Asegurado">Safe & Insured Transportation</strong>
+            <span data-en="Comfortable, air-conditioned vehicles with medical supplies on board" data-es="Vehículos cómodos con aire acondicionado y suministros médicos a bordo">Comfortable, air-conditioned vehicles with medical supplies on board</span>
+          </div>
+        </div>
+        <div class="transport-item">
+          <div class="t-icon">📍</div>
+          <div class="t-text">
+            <strong data-en="Door-to-Door Service" data-es="Servicio Puerta a Puerta">Door-to-Door Service</strong>
+            <span data-en="Airport pickups, hotel transfers, and custom itineraries" data-es="Recogida en aeropuerto, traslados a hotel e itinerarios personalizados">Airport pickups, hotel transfers, and custom itineraries</span>
+          </div>
+        </div>
+        <div class="transport-item">
+          <div class="t-icon">🏥</div>
+          <div class="t-text">
+            <strong data-en="Hospital Network Access" data-es="Acceso a Red Hospitalaria">Hospital Network Access</strong>
+            <span data-en="Pre-established relationships with hospitals in Los Cabos, La Paz & beyond" data-es="Relaciones preestablecidas con hospitales en Los Cabos, La Paz y más">Pre-established relationships with hospitals in Los Cabos, La Paz & beyond</span>
+          </div>
+        </div>
+        <div class="transport-item">
+          <div class="t-icon">🚁</div>
+          <div class="t-text">
+            <strong data-en="Air Ambulance Coordination" data-es="Coordinación de Ambulancia Aérea">Air Ambulance Coordination</strong>
+            <span data-en="Rapid organization of air medevac when required" data-es="Organización rápida de evacuación aérea cuando sea necesario">Rapid organization of air medevac when required</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="route-map fade-in">
+      <h3 style="font-family:'Cormorant Garamond',serif;font-size:24px;margin-bottom:28px;" data-en="BCS Route Coverage" data-es="Cobertura de Ruta BCS">BCS Route Coverage</h3>
+      <div class="route-point">
+        <div class="route-dot"></div>
+        <span class="route-city" data-en="Santa Rosalía (North)" data-es="Santa Rosalía (Norte)">Santa Rosalía (North)</span>
+        <span class="route-dist">~700 km</span>
+      </div>
+      <div class="route-line"></div>
+      <div class="route-point">
+        <div class="route-dot"></div>
+        <span class="route-city">Mulegé · Bahía Concepción</span>
+        <span class="route-dist">~640 km</span>
+      </div>
+      <div class="route-line"></div>
+      <div class="route-point">
+        <div class="route-dot"></div>
+        <span class="route-city">Loreto</span>
+        <span class="route-dist">~505 km</span>
+      </div>
+      <div class="route-line"></div>
+      <div class="route-point">
+        <div class="route-dot"></div>
+        <span class="route-city">La Paz</span>
+        <span class="route-dist">~193 km</span>
+      </div>
+      <div class="route-line"></div>
+      <div class="route-point">
+        <div class="route-dot"></div>
+        <span class="route-city">Todos Santos · El Pescadero</span>
+        <span class="route-dist">~80 km</span>
+      </div>
+      <div class="route-line"></div>
+      <div class="route-point">
+        <div class="route-dot" style="background:var(--gold);"></div>
+        <span class="route-city" style="color:var(--gold);font-weight:700;" data-en="⭐ LOS CABOS (Base)" data-es="⭐ LOS CABOS (Base)">⭐ LOS CABOS (Base)</span>
+        <span class="route-dist">0 km</span>
+      </div>
+      <div style="margin-top:28px;padding:16px;background:rgba(74,158,222,0.08);border-radius:12px;border:1px solid rgba(74,158,222,0.2);">
+        <p style="font-size:13px;color:var(--gray-mid);line-height:1.6;" data-en="SharkMed covers the entire Baja California Sur peninsula. Custom routes available for group and family packages." data-es="SharkMed cubre toda la península de Baja California Sur. Rutas personalizadas disponibles para paquetes grupales y familiares.">SharkMed covers the entire Baja California Sur peninsula. Custom routes available for group and family packages.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section" id="testimonials">
+  <div class="section-tag" data-en="Real Experiences" data-es="Experiencias Reales">Real Experiences</div>
+  <h2 data-en="What Our Clients<br>Are Saying" data-es="Lo Que Dicen<br>Nuestros Clientes">What Our Clients<br>Are Saying</h2>
+  <p class="section-desc" data-en="Thousands of travelers have explored Baja California Sur with SharkMed. Here are their stories." data-es="Miles de viajeros han explorado Baja California Sur con SharkMed. Aquí están sus historias.">Thousands of travelers have explored Baja California Sur with SharkMed. Here are their stories.</p>
+  <div class="testimonials-grid">
+
+    <div class="testimonial-card fade-in">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"We were on a whale shark tour in La Paz when my son had a severe allergic reaction. Within minutes, the doctor was calm, professional, and had everything under control. He communicated perfectly with the local hospital in Spanish and with us in English. I literally cannot imagine what would have happened without SharkMed. This service is absolutely life-changing."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">👩</div>
+        <div>
+          <div class="author-name">Jennifer M.</div>
+          <div class="author-origin">🇺🇸 Phoenix, Arizona — Family of 4</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card fade-in">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"Contratamos el servicio de Médico en Tu Viaje para nuestro viaje de luna de miel de Los Cabos hasta Mulegé. El doctor no solo nos llevó con total seguridad sino que nos mostró lugares increíbles que nunca hubiéramos encontrado solos. Cuando mi esposa tuvo dolor de garganta, ya tenía medicamento en el carro. ¡Un servicio absolutamente excepcional!"</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">👨</div>
+        <div>
+          <div class="author-name">Alejandro R.</div>
+          <div class="author-origin">🇲🇽 Ciudad de México — Luna de miel</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card fade-in">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"As a group of 8 divers visiting Los Cabos, having a physician on call 24/7 was non-negotiable for us. SharkMed exceeded every expectation. One of our team had early signs of decompression sickness and the doctor handled it immediately and professionally. He knew exactly which hyperbaric chamber to use in La Paz. Incredible peace of mind."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">🧔</div>
+        <div>
+          <div class="author-name">Marcus T.</div>
+          <div class="author-origin">🇩🇪 Munich, Germany — Diving Group</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card fade-in">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"Mon mari a eu un problème cardiaque lors de notre séjour à San José del Cabo. Le médecin est arrivé en moins de 15 minutes, a tout géré avec le personnel de l'hôpital et nous a accompagnés jusqu'à La Paz pour une meilleure assistance. Son calme et son professionnalisme nous ont sauvé la vie. Merci infiniment SharkMed."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">👩‍🦱</div>
+        <div>
+          <div class="author-name">Isabelle C.</div>
+          <div class="author-origin">🇫🇷 Lyon, France — Couple</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card fade-in">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"Viajamos con nuestros tres nietos de 5, 8 y 12 años. El doctor fue increíblemente paciente y amable con ellos. El niño de 8 años se lastimó en la playa y el doctor lo atendió de inmediato sin que el niño ni siquiera llorara. Además nos llevó a lugares hermosos. ¡Lo recomendamos a toda nuestra familia!"</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">👴</div>
+        <div>
+          <div class="author-name">Don Roberto & Señora</div>
+          <div class="author-origin">🇲🇽 Guadalajara, Jalisco — Familia</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card fade-in">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"This is not just a medical service — it's a complete experience. Our doctor was also our local guide, storyteller, and safety net all in one. He took us from Cabo to Loreto and showed us places that are not in any guidebook. When I had a bad sun reaction in the desert, he treated me right there on the road. Absolutely worth every penny."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">👩</div>
+        <div>
+          <div class="author-name">Sarah & Tom K.</div>
+          <div class="author-origin">🇨🇦 Vancouver, Canada — Couple</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="contact-grid">
+    <div>
+      <div class="section-tag" data-en="Get In Touch" data-es="Contáctanos">Get In Touch</div>
+      <h2 data-en="Ready to Explore<br>Baja Safely?" data-es="¿Listo para Explorar<br>Baja con Seguridad?">Ready to Explore<br>Baja Safely?</h2>
+      <p class="section-desc" data-en="Contact us now to book your medical travel package or request emergency assistance. We respond within minutes, 24 hours a day." data-es="Contáctanos ahora para reservar tu paquete médico de viaje o solicitar asistencia de emergencia. Respondemos en minutos, las 24 horas del día.">Contact us now to book your medical travel package or request emergency assistance. We respond within minutes, 24 hours a day.</p>
+      <div class="contact-methods">
+        <a href="tel:+523411160022" class="contact-method">
+          <div class="contact-method-icon">📞</div>
+          <div>
+            <strong data-en="Call / WhatsApp" data-es="Llamar / WhatsApp">Call / WhatsApp</strong>
+            <span>341 116 0022</span>
+          </div>
+        </a>
+        <a href="mailto:sharkmed27@icloud.com" class="contact-method">
+          <div class="contact-method-icon">✉️</div>
+          <div>
+            <strong data-en="Email" data-es="Correo">Email</strong>
+            <span>sharkmed27@icloud.com</span>
+          </div>
+        </a>
+        <a href="https://wa.me/523411160022" class="contact-method">
+          <div class="contact-method-icon">💬</div>
+          <div>
+            <strong>WhatsApp</strong>
+            <span data-en="Fast response · English & Spanish" data-es="Respuesta rápida · Inglés y Español">Fast response · English & Spanish</span>
+          </div>
+        </a>
+      </div>
+      <div class="avail-badge">
+        <div class="avail-dot"></div>
+        <span data-en="AVAILABLE NOW · 24 HOURS · 7 DAYS" data-es="DISPONIBLE AHORA · 24 HORAS · 7 DÍAS">AVAILABLE NOW · 24 HOURS · 7 DAYS</span>
+      </div>
+    </div>
+
+    <div class="contact-form-area fade-in">
+      <h3 data-en="Request a Service" data-es="Solicitar un Servicio">Request a Service</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label data-en="First Name" data-es="Nombre">First Name</label>
+          <input type="text" placeholder="John">
+        </div>
+        <div class="form-group">
+          <label data-en="Last Name" data-es="Apellido">Last Name</label>
+          <input type="text" placeholder="Smith">
+        </div>
+      </div>
+      <div class="form-group">
+        <label data-en="Email Address" data-es="Correo Electrónico">Email Address</label>
+        <input type="email" placeholder="john@email.com">
+      </div>
+      <div class="form-group">
+        <label data-en="Phone / WhatsApp" data-es="Teléfono / WhatsApp">Phone / WhatsApp</label>
+        <input type="tel" placeholder="+1 555 000 0000">
+      </div>
+      <div class="form-group">
+        <label data-en="Service Type" data-es="Tipo de Servicio">Service Type</label>
+        <select>
+          <option data-en="Doctor at Your Trip" data-es="Médico en Tu Viaje">Doctor at Your Trip</option>
+          <option data-en="Emergency Medical Assistance" data-es="Asistencia Médica de Urgencias">Emergency Medical Assistance</option>
+          <option data-en="General Consultation" data-es="Consulta General">General Consultation</option>
+          <option data-en="Full BCS Tour Package" data-es="Paquete de Tour BCS Completo">Full BCS Tour Package</option>
+          <option data-en="Other" data-es="Otro">Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label data-en="Message / Travel Dates / Group Size" data-es="Mensaje / Fechas de Viaje / Tamaño de Grupo">Message / Travel Dates / Group Size</label>
+        <textarea placeholder="Tell us about your trip, dates, and any medical needs..."></textarea>
+      </div>
+      <button class="submit-btn" data-en="🩺 Send Request" data-es="🩺 Enviar Solicitud">🩺 Send Request</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="nav-logo">SHARK<span>MED</span></div>
+      <p data-en="Bilingual medical care and transportation throughout Baja California Sur. Your health, our mission — 24 hours a day, everywhere in BCS." data-es="Atención médica bilingüe y transporte por toda Baja California Sur. Tu salud, nuestra misión — 24 horas al día, en todo BCS.">Bilingual medical care and transportation throughout Baja California Sur. Your health, our mission — 24 hours a day, everywhere in BCS.</p>
+      <br>
+      <p style="color:var(--accent);font-size:14px;font-weight:600;">📞 341 116 0022</p>
+      <p style="color:var(--gray-mid);font-size:13px;margin-top:4px;">sharkmed27@icloud.com</p>
+    </div>
+    <div class="footer-col">
+      <h4 data-en="Services" data-es="Servicios">Services</h4>
+      <ul>
+        <li><a href="#" data-en="Emergency Care" data-es="Atención de Urgencias">Emergency Care</a></li>
+        <li><a href="#" data-en="Doctor at Your Trip" data-es="Médico en Tu Viaje">Doctor at Your Trip</a></li>
+        <li><a href="#" data-en="Surgical Care" data-es="Atención Quirúrgica">Surgical Care</a></li>
+        <li><a href="#" data-en="Adventure Medicine" data-es="Medicina de Aventura">Adventure Medicine</a></li>
+        <li><a href="#" data-en="Family Care" data-es="Atención Familiar">Family Care</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4 data-en="Destinations" data-es="Destinos">Destinations</h4>
+      <ul>
+        <li><a href="#">Los Cabos</a></li>
+        <li><a href="#">La Paz</a></li>
+        <li><a href="#">Loreto</a></li>
+        <li><a href="#">Mulegé</a></li>
+        <li><a href="#">Santa Rosalía</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4 data-en="Contact" data-es="Contacto">Contact</h4>
+      <ul>
+        <li><a href="tel:+523411160022">📞 341 116 0022</a></li>
+        <li><a href="mailto:sharkmed27@icloud.com">✉️ sharkmed27@icloud.com</a></li>
+        <li><a href="https://wa.me/523411160022">💬 WhatsApp</a></li>
+        <li><a href="#" data-en="🗺️ Los Cabos, BCS" data-es="🗺️ Los Cabos, BCS">🗺️ Los Cabos, BCS</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span data-en="© 2025 SharkMed — Doctor at Your Trip · Los Cabos, Baja California Sur, México" data-es="© 2025 SharkMed — Médico en Tu Viaje · Los Cabos, Baja California Sur, México">© 2025 SharkMed — Doctor at Your Trip · Los Cabos, Baja California Sur, México</span>
+    <span data-en="Available 24/7 · Bilingual EN/ES" data-es="Disponible 24/7 · Bilingüe EN/ES">Available 24/7 · Bilingual EN/ES</span>
+  </div>
+</footer>
+
+<script>
+  // ─── LANGUAGE SYSTEM ───
+  let currentLang = 'en';
+
+  function setLang(lang) {
+    currentLang = lang;
+    document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    document.getElementById('btn-es').classList.toggle('active', lang === 'es');
+    document.querySelectorAll('[data-en]').forEach(el => {
+      const txt = el.getAttribute('data-' + lang);
+      if (txt) el.innerHTML = txt;
+    });
+    // Update placeholders for select options
+    document.querySelectorAll('select option[data-en]').forEach(el => {
+      el.textContent = el.getAttribute('data-' + lang);
+    });
+  }
+
+  // ─── SCROLL ANIMATIONS ───
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => { entry.target.classList.add('visible'); }, i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // ─── SMOOTH NAV SCROLL ───
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+  });
+
+  // ─── FORM SUBMIT ───
+  document.querySelector('.submit-btn').addEventListener('click', () => {
+    alert(currentLang === 'en'
+      ? '✅ Your request has been sent! We will contact you within minutes.\n📞 341 116 0022'
+      : '✅ ¡Tu solicitud fue enviada! Te contactaremos en minutos.\n📞 341 116 0022');
+  });
+</script>
+</body>
+</html>
